@@ -1,0 +1,164 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #EDEDED;
+}
+
+
+/* ORGANIZER VIEW PAGE DESIGN */
+.main-container{
+    display: flex;
+    flex-direction: row; /* Stacks children vertically */
+    gap: 30px; /* Adds space between the two containers */
+    margin-bottom: 40px;
+}
+.image-container{
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0.1, 0.1);
+}
+.details-container{
+    flex: 3;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0.1, 0.1);
+}
+.left-right-details{
+    margin-top: 30px;
+    display: flex;
+    flex-direction: row;
+}
+.left-right-details span{
+    font-weight: bold;
+}
+.left-details{
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+}
+.right-details{
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+}
+.left-details label{
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+}
+.right-details label{
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+}
+.org-image{
+    margin-top: 10px;
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+    margin: 0 auto; /* Centers the image horizontally */
+    max-width: 100%;
+    height: auto;
+}
+.org-title {
+    font-size: 30px;
+    border-bottom: 2px solid #000; /* Adds a solid black line below the title */
+    padding-top: 10px; /* Adds space between the text and the line */
+    padding-bottom: 10px; /* Adds space between the text and the line */
+}
+.details-title {
+    font-size: 30px;
+    border-bottom: 2px solid #000; /* Adds a solid black line below the title */
+    padding-top: 10px; /* Adds space between the text and the line */
+    padding-bottom: 10px; /* Adds space between the text and the line */
+}
+.details-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%; /* Line spans the full width of the title */
+    height: 2px; /* Thickness of the line */
+    background-color: #000; /* Color of the line */
+}
+.details-item{
+    font-size: 15px;
+}
+
+
+/* ORGANIZER EDIT PAGE DESIGN */
+.edit-org-title{
+    font-size: 30px;
+    border-bottom: 2px solid #000; /* Adds a solid black line below the title */
+    padding-top: 10px; /* Adds space between the text and the line */
+    padding-bottom: 10px; /* Adds space between the text and the line */
+}
+.edit-org-title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%; /* Line spans the full width of the title */
+    height: 2px; /* Thickness of the line */
+    background-color: #000; /* Color of the line */
+}
+
+.image-section{
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center; /* Centers vertically */
+    flex-direction: column; /* Stacks children vertically */
+    margin: 30px;
+}
+.image-wrapper {
+    position: relative;
+    display: inline-block;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.image-wrapper img {
+    width: 200px;
+    height: 200px;
+    border-radius: 5px;
+    object-fit: cover;
+}
+#editButton {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    padding: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+#editButton img {
+    width: 15px; /* Adjust the width as needed */
+    height: 15px; /* Adjust the height as needed */
+    object-fit: contain; /* Ensures the image scales proportionally */
+}
+.hidden {
+    display: none;
+}
+.name-username{
+    display: flex;
+    flex-direction: row; /* Stacks children vertically */
+    gap: 20px; /* Adds space between the two containers */
+}
+.name{
+    flex: 1;
+}
+.username{
+    flex: 1;
+}
+

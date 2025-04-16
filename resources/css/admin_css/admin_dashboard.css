@@ -1,0 +1,237 @@
+body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Roboto', sans-serif;
+        background-color: #EDEDED;
+    }
+
+
+    /*NAVBAR PART OF ADMIN PANEL*/
+    .customAdmin-navbar{
+        background-color: white;
+        padding: 10px 30px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: margin-left 0.3s ease-in-out;
+    }
+    .customAdmin-navbarRight{
+        display: flex;
+        align-items: center;
+        gap: 30px;
+    }
+    .logout-icon {
+        width: 20px; /* Adjust the width as needed */
+        height: 20px; /* Adjust the height as needed */
+        cursor: pointer; /* Change cursor to pointer on hover */
+        transition: transform 0.2s ease; /* Add a smooth hover effect */
+    }
+    .logout-icon:hover {
+        transform: scale(1.1);/*Add a hover effect */ /* Slightly enlarge the icon on hover */
+    }
+    /* Hamburger Menu */
+    #toggleSidebar {
+        width: 20px; /* Adjust the width as needed */
+        height: 20px; /* Adjust the height as needed */
+        cursor: pointer; /* Change cursor to pointer on hover */
+        transition: transform 0.2s ease; /* Add a smooth hover effect */
+    }
+
+    #toggleSidebar:hover {
+        transform: scale(1.1);
+    }
+
+
+
+
+    /*SIDEBAR PART OF ADMIN PANEL*/
+    .sidebar {
+        width: 250px;
+        height: 100vh;
+        position: fixed;
+        left: -250px;
+        top: 0;
+        background-color: #7FB3D5;
+        color: white;
+        padding-top: 20px;
+        text-align: center;
+        transition: left 0.3s ease-in-out; /* Smooth transition */
+    }
+    .sidebar-logo {
+        width: 200px;
+        height: 200px;
+        display: block;
+        margin: 0 auto 20px; /* Center horizontally & add spacing below */
+    }
+    .sidebar a {
+        display: block;
+        padding: 15px 30px;
+        color: white;
+        text-decoration: none;
+        font-size: 16px;
+        transition: background 0.3s;
+    }
+    .sidebar a:hover {
+        background-color: #66b3ff;
+    }
+    .sidebar a.active {
+        background-color: #007bff;
+    }
+    /* When Sidebar Opens */
+    .sidebar.open {
+        left: 0;
+    }
+    /* Icons */
+    .dash-icon{
+        height: 20px;
+        width: 20px;
+        margin-right: 10px;
+    }
+    .event-icon{
+        height: 20px;
+        width: 20px;
+        margin-right: 10px;
+    }
+    .org-icon{
+        height: 20px;
+        width: 20px;
+        margin-right: 10px;
+    }
+    .report-icon{
+        height: 20px;
+        width: 20px;
+        margin-right: 10px;
+    }
+
+
+
+    /*PAGE CONTENT OF ADMIN PANEL*/
+    .content {
+        margin-left: 0;
+        padding: 20px;
+        transition: margin-left 0.3s ease-in-out;
+    }
+
+    /* Dashboard Title */
+    .dashtitle {
+        text-align: left;
+        font-size: 20px;
+        font-weight: bold;
+        color: #021B40;
+        margin-top: 20px;
+        padding-left: 10px;
+    }
+    .dashdesc {
+        padding-left: 10px;
+        text-align: left;
+        font-size: 15px;
+    }
+
+    /* Container for event cards */
+    .container-eventscard {
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding-left: 10px;
+        width: 100%;
+        max-width: 100%;
+    }
+    .notifications-container{
+        display: flex; /* Ensure cards are side by side */
+        gap: 20px; /* Adjust the distance between cards */
+        width: 100%; /* Ensure the container takes full width */
+    }
+    .card-event,
+    .card-organizer,
+    .card-finevent,
+    .card-goevent {
+        flex: 1; /* Allow cards to grow and share space equally */
+        display: flex;
+        background-color: white;
+        flex-direction: row; /* Keep the icon and text in a row */
+        align-items: center;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        color: white;
+    }
+    .card-event img,
+    .card-organizer img,
+    .card-finevent img,
+    .card-goevent img {
+        width: 60px; /* Adjust icon size */
+        height: 60px;
+    }
+    .card-event h2,
+    .card-organizer h2,
+    .card-finevent h2,
+    .card-goevent h2 {
+        margin: 0; /* Remove default margin */
+        font-size: 24px; /* Adjust font size */
+        color: black;
+    }
+
+    /* Container for tables */
+    .container-tables{
+        display: flex;
+        margin-top: 30px;
+        justify-content: center;
+        align-items: center;
+        padding-left: 10px;
+        width: 100%;
+        max-width: 100%;
+    }
+    .card-eventlists {
+        border-radius: 10px;
+        background: white;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    .title-eventlists{
+        text-decoration: underline;
+        text-align: center; /* Center the text horizontally */
+        display: flex; /* Enable flexbox */
+        justify-content: center; /* Center the text horizontally within the flex container */
+        align-items: center; /* Center the text vertically within the flex container */
+        margin-bottom: 20px;
+    }
+    .table-hover tbody tr:hover {
+        background-color: #f0f8ff;
+    }
+    .table tbody {
+        border: 1px solid #000;
+    }
+    .table thead tr {
+        background-color: #EDEDED;
+        border: 1px solid #000;
+    }
+    .card-organizerlists {
+        margin-left: 20px;
+        border-radius: 10px;
+        background: white;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Container for statistic and reports */
+    .container-statistic{
+        padding-left: 10px;
+    }
+    .card-bargraph{
+        margin-top: 30px;
+        border-radius: 10px;
+        background: white;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+

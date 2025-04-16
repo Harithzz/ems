@@ -1,0 +1,124 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #EDEDED;
+}
+.about-information {
+    display: flex;
+    flex-direction: column; /* Stack elements vertically */
+    align-items: flex-start; /* Center content */
+    background-color: #EDEDED;
+    padding: 40px;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+.about-title {
+    font-size: 30px;
+    position: relative;
+    padding-bottom: 10px;
+}
+/* Long line under About Us title */
+.about-title::after {
+    content: "";
+    display: block;
+    width: 1420px; /* 80% of the container width */
+    height: 1px; /* Line thickness */
+    background-color: black; /* Line color */
+    margin: 5px auto; /* Center the line horizontally */
+}
+.icon-text-container{
+    display: flex; /* Use flexbox to align items horizontally */
+    align-items: flex-start; /* Align items to the top */
+    gap: 20px; /* Space between icon and text */
+    margin-top: 20px; /* Space from the title */
+}
+/* Icon below the line, aligned to the left */
+.event-icon {
+    width: 100px; /* Adjust icon size */
+    height: auto;
+}
+.text-context{
+    flex: 1; /* Allow text to take up remaining space */
+    margin-inline: 60px;
+}
+.event-title{
+    font-size: 20px;
+    font-weight: bold;
+}
+.event-context{
+    text-align: justify;
+}
+
+
+/* VISI DAN MISI DESIGN */
+.visi-misi-information {
+    display: flex;
+    flex-direction: column; /* Stack elements vertically */
+    align-items: flex-end; /* Align content to the right */
+    background-color: white;
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    box-shadow: 0 4px 8px rgba(0.1, 0.1, 0.1, 0.2);
+}
+.visi-title {
+    text-align: right; /* Align text to the right */
+    font-size: 20px;
+    font-weight: bold;
+    width: 100%; /* Ensure full width to align correctly */
+    position: relative; /* Needed for the line placement */
+    padding-bottom: 10px; /* Adds some space between the title and the line */
+}
+/* Line below the title */
+.visi-title::after {
+    content: "";
+    display: block;
+    width: 1420px; /* Adjust width of the line */
+    height: 1px; /* Line thickness */
+    background-color: black; /* Line color */
+    position: absolute;
+    right: 0; /* Align the line to the right */
+    bottom: 0; /* Position the line right below the title */
+}
+/* Paragraph styling (move to right side) */
+.visi-context {
+    text-align: right; /* Align text to the right */
+    width: 80%; /* Adjust width for readability */
+}
+.misi-title {
+    text-align: left; /* Align text to the right */
+    font-size: 20px;
+    font-weight: bold;
+    width: 100%; /* Ensure full width to align correctly */
+    position: relative; /* Needed for the line placement */
+    padding-bottom: 10px; /* Adds some space between the title and the line */
+    margin-top: 20px;
+}
+/* Line below the title */
+.misi-title::after {
+    content: "";
+    display: block;
+    width: 1420px; /* Adjust width of the line */
+    height: 1px; /* Line thickness */
+    background-color: black; /* Line color */
+    position: absolute;
+    right: 0; /* Align the line to the right */
+    bottom: 0; /* Position the line right below the title */
+}
+.misi-context {
+    text-align: left; /* Align text to the left */
+    align-self: flex-start; /* Force alignment to the left-hand side of the container */
+    width: 80%; /* Adjust width for readability */
+}
+.tick-icon{
+    height: 20px;
+    width: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-right: 10px;
+}
+

@@ -1,0 +1,136 @@
+.customAdmin-navbar {
+    background-color: white;
+    padding: 10px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+/* Navbar arrangement left & right */
+.navbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+.navbar-left {
+    display: flex;
+    align-items: center;
+}
+.navbar-right {
+    display: flex;
+    align-items: center;
+    margin-left: auto; /* Push it to the right */
+}
+
+
+.logout-btn {
+    background: none;
+    border: none;
+    padding: 10px 15px;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    color: #333;
+    font: inherit;
+}
+.logout-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.profile-menu {
+    position: relative;
+    cursor: pointer;
+  }
+.profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 50px; /* Adjust based on your navbar height */
+    right: 0;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    z-index: 1000;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.dropdown a {
+    display: block;
+    padding: 10px 15px;
+    color: #333;
+    text-decoration: none;
+}
+.dropdown a:hover {
+    background-color: #f0f0f0;
+}
+
+.hamburger {
+    height: 20px;
+    width: 20px;
+    cursor: pointer;
+    color: black;
+}
+
+  /* Sidebar */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background-color: #7FB3D5;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: -250px;
+    padding-top: 20px;
+    transition: left 0.5s ease;
+    z-index: 99;
+}
+  .sidebar.open {
+    left: 0;
+}
+  .sidebar-logo {
+    width: 150px;
+    height: 150px;
+    display: block;
+    margin: 0 auto 20px; /* Center horizontally & add spacing below */
+    border-bottom: 1px solid black; /* Add solid line below */
+}
+/* Icons */
+.dash-icon{
+    height: 20px;
+    width: 20px;
+    margin-right: 20px;
+}
+.event-icon{
+    height: 25px;
+    width: 25px;
+    margin-right: 20px;
+}
+.sidebar a {
+    display: flex;
+    align-items: center; /* This vertically aligns items */
+    padding: 20px 50px;
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+.sidebar a:hover {
+    background-color: #66b3ff;
+}
+.sidebar a.active {
+    background-color: #007bff;
+}
+
+
+  .content {
+    padding: 20px;
+    transition: margin-left 0.3s ease;
+  }
+
+
+

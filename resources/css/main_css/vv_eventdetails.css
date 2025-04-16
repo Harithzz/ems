@@ -1,0 +1,125 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #EDEDED;
+}
+
+.event-container {
+    max-width: 900px;
+    margin: 20px auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+.title{
+    margin: 20px;
+    border-bottom: 1px solid black;
+}
+.event-banner {
+    position: relative;
+    width: 100%;
+    background: #7FB3D5;
+    text-align: center;
+    padding: 20px;
+}
+.event-banner img {
+    width: 900px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+.event-details {
+    padding: 20px;
+}
+.top-event-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #7FB3D5;
+    margin-bottom: 10px;
+}
+.event-title h1{
+    font-size: 20px;
+    /*border-bottom: 2px solid #7FB3D5;*/
+    color: #333;
+    margin: 10px;
+}
+.button-group{
+    margin: 10px;
+}
+.button-group button {
+    background-color: #7FB3D5; /* Green */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-left: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+.button-group button:hover {
+    background-color: #5499C7; /* Darker green on hover */
+}
+.button-group a {
+    color: white;
+    text-decoration: none;
+}
+.event-desc {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 15px;
+}
+.event-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Space between each row */
+}
+/* Fixing issue where date-time should be row */
+.event-meta > div:not(.date-time) {
+    display: flex;
+    flex-direction: column;
+    margin: 5px 0;
+    font-size: 14px;
+    color: #444;
+}
+/* Ensures event date and time are side by side */
+.date-time {
+    font-size: 14px;
+    display: flex;
+    flex-direction: row;
+}
+.date{
+    flex: 1;
+}
+.time{
+    flex: 1;
+    justify-content: flex-start;
+}
+.contact-section {
+    margin-top: 20px;
+}
+.contact-section h2 {
+    font-size: 24px; /* Adjust size as needed */
+    font-weight: bold; /* Make it bold */
+    margin-bottom: 15px; /* Space below the heading */
+}
+.contact-card {
+    background: #f8f9fa;
+    padding: 10px;
+    margin: 10px 0;
+    border-left: 5px solid #7FB3D5;
+    border-radius: 5px;
+}
+.contact-card p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+.org-icon{
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}

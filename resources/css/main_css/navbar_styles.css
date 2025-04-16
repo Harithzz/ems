@@ -1,0 +1,12 @@
+.navbar {
+    background-color: #7FB3D5; /* Deep blue */
+}
+.navbar-brand, .nav-link {
+    color: #ffffff !important; /* White text */
+}
+.nav-link:hover {
+    color: #e6e6fa !important; /* Light lavender color on hover */
+}
+.nav-link.active {
+    color: #e6e6fa !important; /* Light blue color for active link */
+}

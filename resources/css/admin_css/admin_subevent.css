@@ -1,0 +1,304 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #EDEDED;
+}
+
+
+/* EVENT VIEW PAGE DESIGN */
+.event-container {
+    max-width: 900px;
+    margin: 20px auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+.event-banner {
+    position: relative;
+    width: 100%;
+    background: #7FB3D5;
+    text-align: center;
+    padding: 20px;
+}
+.event-banner img {
+    width: 900px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+.event-details {
+    padding: 20px;
+}
+.event-title {
+    text-align: center;
+    font-size: 24px;
+    border-bottom: 2px solid #7FB3D5;
+    padding-bottom: 5px;
+    color: #333;
+    margin-bottom: 20px;
+}
+.event-desc {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 15px;
+}
+.event-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Space between each row */
+}
+/* Fixing issue where date-time should be row */
+.event-meta > div:not(.date-time) {
+    display: flex;
+    flex-direction: column;
+    margin: 5px 0;
+    font-size: 14px;
+    color: #444;
+}
+/* Ensures event date and time are side by side */
+.date-time {
+    font-size: 14px;
+    display: flex;
+    flex-direction: row;
+}
+.date{
+    flex: 1;
+}
+.time{
+    flex: 1;
+    justify-content: flex-start;
+}
+.contact-section {
+    margin-top: 20px;
+}
+.contact-section h2 {
+    font-size: 24px; /* Adjust size as needed */
+    font-weight: bold; /* Make it bold */
+    margin-bottom: 15px; /* Space below the heading */
+}
+.contact-card {
+    background: #f8f9fa;
+    padding: 10px;
+    margin: 10px 0;
+    border-left: 5px solid #7FB3D5;
+    border-radius: 5px;
+}
+.contact-card p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+.org-icon{
+    width: 20px;
+    height: 20px;
+}
+
+
+/* EVENT EDIT PAGE DESIGN */
+.main-container{
+    display: flex;
+    flex-direction: row; /* Stacks children vertically */
+    gap: 30px; /* Adds space between the two containers */
+}
+.left-container{
+    flex: 1;
+}
+.right-container{
+    flex: 3;
+}
+.pic-activity-container {
+    display: flex;
+    flex-direction: column; /* Stacks children vertically */
+    gap: 20px; /* Adds space between the two containers */
+}
+.pic-container{
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0.1, 0.1);
+
+    display: flex;
+    flex-direction: column; /* Stacks children vertically */
+    align-items: center; /* Centers children horizontally */
+}
+.pic-content {
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center; /* Centers vertically */
+    height: 100%; /* Ensures the container takes up full height */
+}
+.image-button{
+    background-color: #7FB3D5;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s; /* Smooth transition */
+    cursor: pointer;
+}
+.image-button:hover {
+    background-color: white; /* Change background on hover */
+    color: #021B40; /* Change text color on hover */
+    border: 2px solid #7FB3D5; /* Border color */
+}
+.general-venue-container{
+    display: flex;
+    flex-direction: column; /* Stacks children vertically */
+    gap: 20px; /* Adds space between the two containers */
+}
+.general-container{
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0.1, 0.1);
+}
+.venue-container{
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0.1, 0.1);
+}
+
+.general-container input,
+.general-container select,
+.general-container textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+.general-container textarea {
+    height: 100px;
+    max-height: 200px;  /* Prevents excessive resizing */
+    resize: vertical;
+    overflow-y: auto;  /* Adds scrollbar if content overflows */
+}
+.general-container label {
+    margin-bottom: 5px;
+}
+.location-input{
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+.datetime-row {
+    margin-top: 20px;
+    display: flex;
+    gap: 20px; /* Space between Date & Time */
+    justify-content: space-between; /* Distributes evenly */
+}
+/* Date & Time fields take equal width */
+.time-section, .date-section {
+    flex: 1; /* Makes both sections take equal space */
+    display: flex;
+    flex-direction: column;
+}
+/* Make inputs fill their container */
+.time-section input, .date-section input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+.time-section label, .date-section label {
+    margin-bottom: 15px;
+}
+/* Custom Checkbox Design */
+.actvities-container {
+    flex: 2; /* Takes up more space than the image container */
+    background: white; /* Optional: Add background for styling */
+    padding: 20px; /* Optional: Add padding for spacing */
+    border-radius: 8px; /* Optional: Rounded corners */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Optional: Shadow for depth */
+
+    /* Add these properties for column alignment */
+    display: flex;
+    flex-direction: column; /* Align children in a column (top to bottom) */
+    gap: 10px; /* Add space between the checkboxes */
+}
+.actvities-container label {
+    font-weight: bold; /* Make the "Activities:" label bold */
+    margin-bottom: 10px; /* Add space below the label */
+}
+
+.actvities-container .activity-label {
+    position: relative;
+    padding-left: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+.actvities-container .activity-label:hover {
+    color: #021B40;
+}
+
+.actvities-container .activity-input {
+    display: none;
+}
+
+.actvities-container .activity-label::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid #021B40;
+    border-radius: 5px;
+    background-color: white;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.actvities-container .activity-label::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 10px;
+    background-color: #021B40;
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.actvities-container .activity-input:checked + .activity-label::after {
+    opacity: 1;
+}
+
+.actvities-container .activity-input:checked + .activity-label::before {
+    background-color: #e0f7fa;
+    border-color: #021B40;
+}
+
+.update-event {
+    background-color: #7FB3D5; /* Example background color */
+    color: white; /* Text color */
+    border: 2px solid #7FB3D5; /* Border color */
+    padding: 10px 20px; /* Padding for better sizing */
+    border-radius: 5px; /* Rounded corners */
+    font-size: 16px; /* Font size */
+    cursor: pointer; /* Pointer cursor on hover */
+    transition: background-color 0.3s, color 0.3s; /* Smooth transition */
+    margin: 20px auto; /* Center horizontally */
+    display: block; /* Ensure margin: auto works */
+}
+
+.update-event:hover {
+    background-color: white; /* Change background on hover */
+    color: #021B40; /* Change text color on hover */
+}

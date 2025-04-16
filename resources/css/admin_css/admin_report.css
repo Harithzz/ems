@@ -1,0 +1,136 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #EDEDED;
+}
+
+.report-title {
+    text-align: left;
+    font-size: 20px;
+    font-weight: bold;
+    color: #021B40;
+    margin-top: 20px;
+    padding-left: 10px;
+}
+.report-desc {
+    padding-left: 10px;
+    text-align: left;
+    font-size: 15px;
+}
+
+.main-container {
+    background: white;
+    padding: 20px;
+    margin: 10px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid #7FB3D5;
+}
+
+/* Filter Section */
+.filter-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-group{
+    display: flex;
+    flex-direction: column;
+    margin-right: 20px;
+}
+
+.filter-label {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.filter-dropdown {
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.filter-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s; /* Smooth transition */
+    cursor: pointer;
+}
+
+.print-btn {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s; /* Smooth transition */
+    cursor: pointer;
+}
+
+.filter-btn:hover {
+    background-color: white; /* Change background on hover */
+    color: black; /* Change text color on hover */
+    border: 2px solid #007bff; /* Border color */
+}
+
+.print-btn:hover {
+    background-color: white; /* Change background on hover */
+    color: black; /* Change text color on hover */
+    border: 2px solid #28a745; /* Border color */
+}
+
+/* Report Box */
+.report-box {
+    border-top: 5px solid #7FB3D5;
+    padding: 15px;
+    border-radius: 8px;
+    background: white;
+    margin-bottom: 20px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.report-heading {
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.report-details {
+    display: flex;
+    justify-content: space-between;
+}
+
+.details-left, .details-right {
+    width: 45%;
+}
+
+/* Table */
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    margin-bottom: 40px;
+}
+
+.report-table th, .report-table td {
+    border: 1px solid #7FB3D5;
+    padding: 8px;
+    text-align: left;
+}
+
+.report-table th {
+    background-color: #7FB3D5;
+    color: white;
+}
+
+.report-table tr:nth-child(even) {
+    background-color: #7FB3D5;
+}
