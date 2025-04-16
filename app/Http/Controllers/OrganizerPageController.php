@@ -36,7 +36,7 @@ class OrganizerPageController extends Controller
         ]);
     }
 
-    public function dashboard()
+    public function dashboard($id)
     {
         if(!session('organizer_logged_in') || !session('organizer_id'))
         {
@@ -64,12 +64,15 @@ class OrganizerPageController extends Controller
         $eventIds = $organizer->event()->pluck('id');
         $totalVisitors = Visitor::whereIn('event_id', $eventIds)->count();
 
+        $organizerpic = Organizer::findOrFail($id);
+
         return view('organizerpage.dashboard', compact(
             'organizer',
             'totalEvents',
             'upcomingEvents',
             'finishedEvents',
-            'totalVisitors'
+            'totalVisitors',
+            'organizerpic'
         ));
     }
 

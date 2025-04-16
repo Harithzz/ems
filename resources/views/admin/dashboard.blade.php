@@ -47,7 +47,7 @@
                     <tr>
                         <td>{{ $loop->iteration + ($events->currentPage() - 1) * $events->perPage() }}</td>
                         <td>{{ $event->name }}</td>
-                        <td>{{ $event->organizerName }}</td>
+                        <td>{{ $event->organizer->name ?? 'N/A' }}</td>
                         <td>{{ $event->location }}</td>
                         <td>{{ \Carbon\Carbon::parse($event->date)->format('d M Y') }}</td>
                         <td>{{ \Carbon\Carbon::parse($event->time)->format('h:i A') }}</td>

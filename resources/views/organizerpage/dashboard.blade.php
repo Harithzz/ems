@@ -27,65 +27,56 @@
         </div>
     </div>
 
-    <h2>Events assigned: </h2>
+    <h3>Events assigned: </h3>
 
     <div class="container-tables">
         <div class="p-3 rounded shadow-sm card-eventlists">
-            <table class="table table-striped table-bordered" style="width: 100%; border-collapse: collapse;">
-                <thead>
-                    <tr style="background-color: #f1f1f1;">
-                        <th style="padding: 10px; text-align: left;">Event system</th>
-                        <th style="padding: 10px; text-align: left;">Visitors</th>
-                        <th style="padding: 10px; text-align: left;">Activities</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse ($organizer->event as $event)
+            <div class="table-responsive">
+                <table class="table text-left table-bordered clean-style-table">
+                    <thead>
                         <tr>
-                            <td style="padding: 10px;">{{ $event->name }}</td>
-
-                            <td style="padding: 10px;">
-                                @if ($event->visitors->count())
-                                    <ul style="padding-left: 18px;">
-                                        @foreach ($event->visitors as $visitor)
-                                            <li>{{ $visitor->name }}</li>
-                                        @endforeach
-                                    </ul>
-                                @else
-                                    <em>No visitors</em>
-                                @endif
-                            </td>
-
-                            <td style="padding: 10px;">
-                                @if (is_array($event->activities))
-                                    <ul style="padding-left: 18px;">
-                                        @foreach ($event->activities as $activity)
-                                            <li>{{ $activity }}</li>
-                                        @endforeach
-                                    </ul>
-                                @else
-                                    <em>No activities</em>
-                                @endif
-                            </td>
+                            <th>Event </th>
+                            <th>Visitors</th>
+                            <th>Activities</th>
                         </tr>
-                    @empty
-                        <tr>
-                            <td colspan="3" style="padding: 10px;">No events assigned yet.</td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        @forelse ($organizer->event as $event)
+                            <tr>
+                                <td>{{ $event->name }}</td>
+                                <td>
+                                    @if ($event->visitors->count())
+                                        <ul>
+                                            @foreach ($event->visitors as $visitor)
+                                                <li>{{ $visitor->name }}</li>
+                                            @endforeach
+                                        </ul>
+                                    @else
+                                        <span class="text-muted">No visitors</span>
+                                    @endif
+                                </td>
+                                <td>
+                                    @if (is_array($event->activities))
+                                        <ul>
+                                            @foreach ($event->activities as $activity)
+                                                <li>{{ $activity }}</li>
+                                            @endforeach
+                                        </ul>
+                                    @else
+                                        <span class="text-muted">No activities</span>
+                                    @endif
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="3" class="text-center text-muted">No events assigned yet.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
-
-    <h3 class="recent-activity">Events assigned: </h3>
-    <ul>
-        @forelse($organizer->event as $event)
-            <li>{{ $event->name ?? 'Untitled Event' }} (ID: {{ $event->id }})</li>
-        @empty
-            <li>No events registered yet.</li>
-        @endforelse
-    </ul>
 
 
 @endsection

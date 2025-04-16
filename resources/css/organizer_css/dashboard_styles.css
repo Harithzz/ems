@@ -53,33 +53,41 @@ body{
 }
 
 /* Container for tables */
-.container-tables{
+.container-tables {
     display: flex;
-    margin-top: 30px;
-    justify-content: center;
-    align-items: center;
-    padding-left: 10px;
+    justify-content: flex-start;
+    margin-top: 10px;
     width: 100%;
-    max-width: 100%;
 }
 .card-eventlists {
-    border-radius: 10px;
     background: white;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
-}
-table {
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
     width: 100%;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    overflow: hidden;
+    max-width: 1200px;
+    padding: 20px;
 }
-
-th, td {
-    border-bottom: 1px solid #ddd;
+.clean-style-table {
+    width: 100%;
+    border-collapse: collapse;
     font-size: 16px;
 }
-
-ul {
+.clean-style-table th {
+    background-color: #f1f1f1;
+    text-align: left;
+    padding: 12px;
+    border: 1px solid #ddd;
+}
+.clean-style-table td {
+    padding: 12px;
+    vertical-align: top;
+    border: 1px solid #ddd;
+}
+.clean-style-table ul {
     margin: 0;
-    padding-left: 20px;
+    padding-left: 18px;
+    list-style-type: disc;
+}
+.text-muted {
+    color: #6c757d;
 }
