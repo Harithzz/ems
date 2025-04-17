@@ -54,7 +54,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="7" class="text-muted">No events found.</td>
+                        <td colspan="7" class="text-muted">No majlis found.</td>
                     </tr>
                     @endforelse
                 </tbody>
