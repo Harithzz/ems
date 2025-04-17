@@ -13,7 +13,7 @@
             <div class="profile-menu" id="profileMenu">
                 <img src="https://via.placeholder.com/40" alt="Profile" class="profile-pic" id="profilePic" />
 
-                <div class="dropdown" id="dropdownMenu">
+                <div class="dropdown" id="dropdownMenu"> 
                     <a href="#">Profile</a>
                     <form id="logoutForm" action="{{ route('mainpage.home') }}" method="GET" style="margin: 0;">
                         @csrf

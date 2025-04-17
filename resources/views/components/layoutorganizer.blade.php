@@ -15,11 +15,11 @@
     <!-- Sidebar -->
     <div class="sidebar" id="sidebar">
         <img src="{{ asset('images/weblogo.png') }}" alt="CompanyLogoHamburgMenu" class="sidebar-logo">
-            <a href="#">
+            <a href="{{ route('organizer.dashboard', ['id' => session('organizer_id')] ) }}">
                 <img src="{{ asset('images_organizerpage/dashboard.png') }}" alt="Dashboard" class="dash-icon">
                 Dashboard
             </a>
-            <a href="#">
+            <a href="{{ route('organizer.event') }}">
                 <img src="{{ asset('images_organizerpage/event.png') }}" alt="Event" class="event-icon">
                 My Events
             </a>

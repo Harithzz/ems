@@ -76,6 +76,21 @@ class OrganizerPageController extends Controller
         ));
     }
 
+    public function events()
+    {
+        if(!session('organizer_logged_in') || !session('organizer_id'))
+        {
+            return redirect()->route('organizer.login');
+        }
+
+        $organizerId = session('organizer_id');
+
+        //amik events based on specific organizer to
+        $events = CreateEvent::where('organizer_id', $organizerId)->withCount('visitors')->get();
+
+        return view('organizerpage.events', compact('events'));
+    }
+
     public function logout()
     {
         session()->forget(['organizer_logged_in', 'organizer_id']);

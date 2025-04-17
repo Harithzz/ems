@@ -82,6 +82,7 @@ Route::post('/organizer/login', [OrganizerPageController::class, 'login'])->name
 Route::post('/organizer/logout', [OrganizerPageController::class, 'logout'])->name('organizer.logout');
 
 Route::get('/organizer/dashboard/{id}', [OrganizerPageController::class, 'dashboard'])->name('organizer.dashboard');
+Route::get('/organizer/events', [OrganizerPageController::class, 'events'])->name('organizer.event');
 
 
 
