@@ -95,12 +95,25 @@
                     <div class="datetime-row">
                         <div class="time-section">
                             <!-- Time -->
-                            <label for="time">Time:</label>
+                            <label for="time">Start time:</label>
                             <input type="time" id="time" name="time" required>
                         </div>
                         <div class="date-section">
                             <!-- Date -->
-                            <label for="date">Date:</label>
+                            <label for="date">Start date:</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                    </div>
+
+                    <div class="datetime-end">
+                        <div class="endtime-section">
+                            <!-- Time -->
+                            <label for="time">End time:</label>
+                            <input type="time" id="time" name="time" required>
+                        </div>
+                        <div class="enddate-section">
+                            <!-- Date -->
+                            <label for="date">End date:</label>
                             <input type="date" id="date" name="date" required>
                         </div>
                     </div>

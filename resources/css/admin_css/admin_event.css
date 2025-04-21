@@ -355,6 +355,7 @@ body {
     display: flex;
     gap: 20px; /* Space between Date & Time */
     justify-content: space-between; /* Distributes evenly */
+    margin-bottom: 10px;
 }
 /* Date & Time fields take equal width */
 .time-section, .date-section {
@@ -373,6 +374,29 @@ body {
 .time-section label, .date-section label {
     margin-bottom: 15px;
 }
+
+.datetime-end{
+    display: flex;
+    gap: 20px; /* Space between Date & Time */
+    justify-content: space-between; /* Distributes evenly */
+}
+.endtime-section, .enddate-section {
+    flex: 1; /* Makes both sections take equal space */
+    display: flex;
+    flex-direction: column;
+}
+/* Make inputs fill their container */
+.endtime-section input, .enddate-section input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+.endtime-section label, .enddate-section label {
+    margin-bottom: 15px;
+}
+
 .submit-event {
     background-color: #7FB3D5; /* Example background color */
     color: white; /* Text color */

@@ -23,8 +23,8 @@ class EventsController extends Controller{
             'organizer_id' => 'required',
             'location' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
-            'time' => 'required',
-            'date' => 'required|date',
+            'start_datetime' => 'required|date',
+            'end_datetime' => 'required|date|after:start_datetime',
             'activities' => 'nullable|array',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
         ]);

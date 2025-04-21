@@ -17,8 +17,8 @@ return new class extends Migration
             $table->string('organizerName');
             $table->string('location');
             $table->string('description');
-            $table->time('time');
-            $table->date('date');
+            $table->datetime('start_datetime');
+            $table->datetime('end_datetime');
             $table->json('activities');
             $table->string('image')->nullable();
             $table->timestamps();
