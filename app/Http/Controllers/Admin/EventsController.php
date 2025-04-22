@@ -7,6 +7,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Carbon;
 
 class EventsController extends Controller{
 
@@ -37,6 +38,9 @@ class EventsController extends Controller{
             $imagePath = $request->file('image')->store('event_images', 'public');
             $validated['image'] = $imagePath;
         }
+
+        $validated['start_datetime'] = Carbon::parse($request->input('start_datetime'));
+        $validated['end_datetime'] = Carbon::parse($request->input('end_datetime'));
 
         CreateEvent::create($validated);
 
@@ -69,8 +73,8 @@ class EventsController extends Controller{
             'organizer_id' => 'required',
             'location' => 'required|string|max:255',
             'description' => 'nullable|string|max:255',
-            'time' => 'required',
-            'date' => 'required|date',
+            'start_datetime' => 'required|date',
+            'end_datetime' => 'required|date|after:start_datetime',
             'activities' => 'nullable|array',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
         ]);
@@ -83,6 +87,9 @@ class EventsController extends Controller{
             $imagePath = $request->file('image')->store('event_images', 'public');
             $validated['image'] = $imagePath;
         }
+
+        $validated['start_datetime'] = Carbon::parse($request->input('start_datetime'));
+        $validated['end_datetime'] = Carbon::parse($request->input('end_datetime'));
 
         // Update event fields
         $event->update($validated);

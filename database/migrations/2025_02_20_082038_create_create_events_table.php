@@ -14,7 +14,12 @@ return new class extends Migration
         Schema::create('create_events', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('organizerName');
+
+            // ->onDelete('cascade');
+            //If a record in the parent table (in your case, organizers) is deleted,
+            //automatically delete all related records in the child table (create_events).
+            
+            $table->foreignId('organizer_id')->constrained('organizers')->onDelete('cascade');
             $table->string('location');
             $table->string('description');
             $table->datetime('start_datetime');

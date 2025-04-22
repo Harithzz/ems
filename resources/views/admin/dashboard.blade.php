@@ -38,8 +38,8 @@
                         <th>Event Name</th>
                         <th>Organizer</th>
                         <th>Location</th>
-                        <th>Date</th>
-                        <th>Time</th>
+                        <th>Start</th>
+                        <th>End</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -49,12 +49,16 @@
                         <td>{{ $event->name }}</td>
                         <td>{{ $event->organizer->name ?? 'N/A' }}</td>
                         <td>{{ $event->location }}</td>
-                        <td>{{ \Carbon\Carbon::parse($event->date)->format('d M Y') }}</td>
-                        <td>{{ \Carbon\Carbon::parse($event->time)->format('h:i A') }}</td>
+                        <td>
+                            {{ \Carbon\Carbon::parse($event->start_datetime)->format('D, d M Y, h:i A') }}
+                        </td>
+                        <td>
+                            {{ \Carbon\Carbon::parse($event->end_datetime)->format('d M Y, h:i A') }}
+                        </td>
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="7" class="text-muted">No majliscls found.</td>
+                        <td colspan="7" class="text-muted">No events found.</td>
                     </tr>
                     @endforelse
                 </tbody>
