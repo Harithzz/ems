@@ -18,7 +18,7 @@ return new class extends Migration
             // ->onDelete('cascade');
             //If a record in the parent table (in your case, organizers) is deleted,
             //automatically delete all related records in the child table (create_events).
-            
+
             $table->foreignId('organizer_id')->constrained('organizers')->onDelete('cascade');
             $table->string('location');
             $table->string('description');
@@ -26,6 +26,8 @@ return new class extends Migration
             $table->datetime('end_datetime');
             $table->json('activities');
             $table->string('image')->nullable();
+            $table->string('start_register');
+            $table->string('end_register');
             $table->timestamps();
         });
     }

@@ -27,7 +27,9 @@ class EventsController extends Controller{
             'start_datetime' => 'required|date',
             'end_datetime' => 'required|date|after:start_datetime',
             'activities' => 'nullable|array',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'start_register' => 'required|date',
+            'end_register' => 'required|date|after:start_register',
         ]);
 
         // dd($validated);
@@ -41,6 +43,9 @@ class EventsController extends Controller{
 
         $validated['start_datetime'] = Carbon::parse($request->input('start_datetime'));
         $validated['end_datetime'] = Carbon::parse($request->input('end_datetime'));
+
+        $validated['start_register'] = Carbon::parse($request->input('start_register'));
+        $validated['end_register'] = Carbon::parse($request->input('end_register'));
 
         CreateEvent::create($validated);
 
@@ -76,7 +81,9 @@ class EventsController extends Controller{
             'start_datetime' => 'required|date',
             'end_datetime' => 'required|date|after:start_datetime',
             'activities' => 'nullable|array',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'start_register' => 'required|date',
+            'end_register' => 'required|date|after:start_register',
         ]);
 
         if($request->hasFile('image')){
@@ -90,6 +97,9 @@ class EventsController extends Controller{
 
         $validated['start_datetime'] = Carbon::parse($request->input('start_datetime'));
         $validated['end_datetime'] = Carbon::parse($request->input('end_datetime'));
+
+        $validated['start_register'] = Carbon::parse($request->input('start_register'));
+        $validated['end_register'] = Carbon::parse($request->input('end_register'));
 
         // Update event fields
         $event->update($validated);

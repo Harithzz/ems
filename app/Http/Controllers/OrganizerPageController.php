@@ -38,6 +38,8 @@ class OrganizerPageController extends Controller
 
     public function dashboard($id)
     {
+        $now = Carbon::now();
+
         if(!session('organizer_logged_in') || !session('organizer_id'))
         {
             return redirect()->route('organizer.login');
@@ -55,10 +57,10 @@ class OrganizerPageController extends Controller
         $totalEvents = $organizer->event()->count();
 
         //Get upcoming events
-        $upcomingEvents = $organizer->event()->where('date', '>', $today)->count();
+        $upcomingEvents = $organizer->event()->where('start_datetime', '>', $now)->count();
 
         //Get finished events
-        $finishedEvents = $organizer->event()->where('date', '<', $today)->count();
+        $finishedEvents = $organizer->event()->where('end_datetime', '<', $now)->count();
 
         //Get total visitors for specific organzer
         $eventIds = $organizer->event()->pluck('id');

@@ -19,13 +19,17 @@ class CreateEvent extends Model
         'start_datetime',
         'end_datetime',
         'activities',
-        'image'
+        'image',
+        'start_register',
+        'end_register'
     ];
 
     protected $casts = [
         'activities' => 'array',
         'start_datetime' => 'datetime',
         'end_datetime' => 'datetime',
+        'start_register' => 'datetime',
+        'end_register' => 'datetime',
     ];
 
     public function organizer(): BelongsTo

@@ -32,6 +32,7 @@
             <div class="addetails-container">
                 <label for="jabatan">Agency (Jabatan):</label>
                 <select id="jabatan" name="jabatan" required>
+                    <option class="select-agency" value="" disabled selected> - - - -  Please select  - - - - </option>
                     <option value="PDRM">PDRM (Polis Diraja Malaysia)</option>
                     <option value="UPK">UPK (Unit Pengiring Khas)</option>
                     <option value="APMM">APMM (Agensi Penguatkuasaan Maritim Malaysia)</option>

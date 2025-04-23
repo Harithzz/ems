@@ -38,8 +38,8 @@
                         <th>Event Name</th>
                         <th>Organizer</th>
                         <th>Location</th>
-                        <th>Start</th>
-                        <th>End</th>
+                        <th>Event Begins</th>
+                        <th>Event Ends</th>
                     </tr>
                 </thead>
                 <tbody>

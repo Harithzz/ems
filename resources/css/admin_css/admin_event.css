@@ -264,6 +264,7 @@ body {
 .activity-form-group {
     display: flex;
     flex-direction: column;
+    margin-top: 30px;
     gap: 15px;
     margin-bottom: 10px;
 }

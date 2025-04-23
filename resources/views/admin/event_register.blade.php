@@ -104,6 +104,19 @@
                             <input type="datetime-local" name="end_datetime" id="end_datetime" required>
                         </div>
                     </div>
+
+                    <div class="datetime-row">
+                        <div class="time-section">
+                            <!-- Time -->
+                            <label for="start_register">Start registration of event</label>
+                            <input type="datetime-local" name="start_register" id="start_register" required>
+                        </div>
+                        <div class="date-section">
+                            <!-- Date -->
+                            <label for="end_register">End registration of event</label>
+                            <input type="datetime-local" name="end_register" id="end_register" required>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

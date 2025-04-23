@@ -22,6 +22,7 @@ class VenVisController extends Controller
             'phone_number' => 'required|string',
             'address' => 'required|string',
             'agency' => 'required|string',
+            
             'category' => 'required|string',
         ]);
 
