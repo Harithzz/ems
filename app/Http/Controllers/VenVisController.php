@@ -5,9 +5,30 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Visitor;
 use App\Models\CreateEvent;
+use Illuminate\View\View;
+use App\Http\Controllers\Controller;
 
 class VenVisController extends Controller
 {
+    public function index()
+    {
+        $events = CreateEvent::orderBy('start_datetime', 'asc')->get();
+
+        $currentDateTime = now(); 
+
+        return view('VendorVisitorPage.index', compact('events'), [
+            'eventCount' => CreateEvent::count(),
+            'finishedEvents' => CreateEvent::where('end_datetime', '<', $currentDateTime)->count(),
+            'upcomingEvents' => CreateEvent::where('end_datetime', '>=', $currentDateTime)->count()
+        ]);
+    }
+
+    public function eventDetails(string $id): View
+    {
+        $event = CreateEvent::findOrFail($id);
+        return view('VendorVisitorPage.event_details', compact('event'));
+    }
+
     public function create($eventId)
     {
         $event = CreateEvent::findOrFail($eventId);
@@ -22,7 +43,7 @@ class VenVisController extends Controller
             'phone_number' => 'required|string',
             'address' => 'required|string',
             'agency' => 'required|string',
-            
+
             'category' => 'required|string',
         ]);
 

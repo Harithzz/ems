@@ -6,7 +6,6 @@ use App\Http\Controllers\Admin\LoginAdmin;
 use App\Http\Controllers\Admin\OrganizerController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ReportController;
-use App\Http\Controllers\Admin\VendorVisitorController;
 use App\Http\Controllers\OrganizerPageController;
 use App\Http\Controllers\VenVisController;
 
@@ -22,8 +21,8 @@ Route::get('/contact', function () {
     return view('mainpage.contact');
 })->name('mainpage.contact');
 
-Route::get('/vendorvisitor', [VendorVisitorController::class, 'index'])->name('vendorvisitor');
-Route::get('/vendorvisitor/event_details/{id}', [VendorVisitorController::class, 'eventDetails'])->name('vendorvisitor.eventdetails');
+Route::get('/vendorvisitor', [VenVisController::class, 'index'])->name('vendorvisitor');
+Route::get('/vendorvisitor/event_details/{id}', [VenVisController::class, 'eventDetails'])->name('vendorvisitor.eventdetails');
 Route::get('/vendorvisitor/event_details/{id}/register', [VenVisController::class, 'create'])->name('visitor.register');
 Route::post('/vendorvisitor/event_details/{id}/register', [VenVisController::class, 'store'])->name('visitor.store');
 

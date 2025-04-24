@@ -39,10 +39,21 @@
 
             <div class="date-time">
                 <div class="date">
-                    <strong>Event date:</strong><br>{{ $event->date }}
+                    <strong>Event date:</strong><br>
+                    @php
+                        $startDate = \Carbon\Carbon::parse($event->start_datetime);
+                        $endDate = \Carbon\Carbon::parse($event->end_datetime);
+                    @endphp
+
+                    @if ($startDate->isSameDay($endDate))
+                        {{ $startDate->format('d-m-Y') }}
+                    @else
+                        {{ $startDate->format('d-m-Y') }} - {{ $endDate->format('d-m-Y') }}
+                    @endif
                 </div>
                 <div class="time">
-                    <strong>Event time:</strong><br>{{ $event->time }}
+                    <strong>Event time:</strong><br>
+                    {{ $startDate->format('h:i A') }} - {{ $endDate->format('h:i A') }}
                 </div>
             </div>
 

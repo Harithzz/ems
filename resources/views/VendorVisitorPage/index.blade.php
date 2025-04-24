@@ -24,6 +24,7 @@
                 <div class="event-box">
                     <a href="{{ route('vendorvisitor.eventdetails', $event->id) }}">
                         <!-- Display event image -->
+                
                         <img src="{{ asset('storage/' . $event->image) }}" alt="{{ $event->name }}" class="event-image">
 
                         <div class="event-details">
@@ -31,7 +32,7 @@
                             <p class="event-location"> <img src="{{ asset('images_vendorvisitor/location.png') }}" alt="location Icon"> {{ $event->location }}</p>
                             <p class="event-date">
                                 <img src="{{ asset('images_vendorvisitor/date.png') }}" alt="calender Icon">
-                                {{ date('d-m-Y', strtotime($event->date)) }} at {{ date('h:i A', strtotime($event->time)) }}
+                                {{ \Carbon\Carbon::parse($event->start_datetime)->format('d-m-Y \a\t h:i A') }}
                             </p>
                         </div>
                     </a>
