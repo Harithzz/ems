@@ -25,8 +25,10 @@
                 <label for="email">Email:</label>
                 <input type="email" id="email" name="email" required>
 
-                <label for="password">Password:</label>
-                <input type="password" id="password" name="password" required>
+                <div class="mb-3 text-start">
+                    <label class="form-label">Password:</label>
+                    <input type="password" name="password" class="form-control" id="password" data-toggle="password" required>
+                </div>
             </div>
 
             <div class="addetails-container">
@@ -73,6 +75,9 @@
             image.src = "{{ asset('images/default-placeholder.png') }}"; // Default image
         }
     }
+
+    $("#password").password('toggle');
+
 </script>
 
 @endsection

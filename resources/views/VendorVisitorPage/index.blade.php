@@ -24,7 +24,7 @@
                 <div class="event-box">
                     <a href="{{ route('vendorvisitor.eventdetails', $event->id) }}">
                         <!-- Display event image -->
-                
+
                         <img src="{{ asset('storage/' . $event->image) }}" alt="{{ $event->name }}" class="event-image">
 
                         <div class="event-details">
@@ -99,6 +99,46 @@
             </div>
         </div>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+        const searchInput = document.querySelector('.search-input');
+        const eventBoxes = document.querySelectorAll('.event-box');
+
+        searchInput.addEventListener('input', function () {
+            const query = this.value.toLowerCase();
+
+            eventBoxes.forEach(box => {
+                const nameEl = box.querySelector('.event-name');
+                const originalName = nameEl.textContent;
+                const lowerName = originalName.toLowerCase();
+
+                if (query === '') {
+                    nameEl.innerHTML = originalName; // Reset
+                    return;
+                }
+
+                const startIndex = lowerName.indexOf(query);
+
+                if (startIndex !== -1) {
+                    const endIndex = startIndex + query.length;
+
+                    const highlighted = `
+                        ${originalName.substring(0, startIndex)}
+                        <span style="background-color: orange; color: black;">
+                            ${originalName.substring(startIndex, endIndex)}
+                        </span>
+                        ${originalName.substring(endIndex)}
+                    `;
+
+                    nameEl.innerHTML = highlighted;
+                } else {
+                    nameEl.innerHTML = originalName; // Reset if not matched
+                }
+            });
+        });
+    });
+    </script>
 
 
 
