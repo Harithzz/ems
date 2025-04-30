@@ -38,8 +38,8 @@
                         <th>Event picture</th>
                         <th>Event Name</th>
                         <th>Location</th>
-                        <th>Date</th>
-                        <th>Time</th>
+                        <th>Event Begins</th>
+                        <th>Event Ends</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -59,8 +59,8 @@
 
                         <td class="searchable">{{ $event->name }}</td>
                         <td class="searchable">{{ $event->location }}</td>
-                        <td class="searchable">{{ \Carbon\Carbon::parse($event->date)->format('d M Y') }}</td>
-                        <td class="searchable">{{ \Carbon\Carbon::parse($event->time)->format('h:i A') }}</td>
+                        <td class="searchable"> {{ \Carbon\Carbon::parse($event->start_datetime)->format('D, d M Y, h:i A') }}</td>
+                        <td class="searchable"> {{ \Carbon\Carbon::parse($event->end_datetime)->format('d M Y, h:i A') }}</td>
                         <td>
                             <a href="{{ route('event.view', $event) }}" class="btn btn-sm btn-primary">
                                 <i class="fas fa-eye"></i> view

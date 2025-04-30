@@ -28,7 +28,7 @@
                         <img src="{{ asset('storage/' . $event->image) }}" alt="{{ $event->name }}" class="event-image">
 
                         <div class="event-details">
-                            <h3 class="event-name">{{ $event->name }}</h3>
+                            <h3 class="event-name" data-original-name="{{ $event->name }}">{{ $event->name }}</h3>
                             <p class="event-location"> <img src="{{ asset('images_vendorvisitor/location.png') }}" alt="location Icon"> {{ $event->location }}</p>
                             <p class="event-date">
                                 <img src="{{ asset('images_vendorvisitor/date.png') }}" alt="calender Icon">
@@ -110,11 +110,11 @@
 
             eventBoxes.forEach(box => {
                 const nameEl = box.querySelector('.event-name');
-                const originalName = nameEl.textContent;
+                const originalName = nameEl.getAttribute('data-original-name');
                 const lowerName = originalName.toLowerCase();
 
                 if (query === '') {
-                    nameEl.innerHTML = originalName; // Reset
+                    nameEl.innerHTML = originalName; // Reset cleanly
                     return;
                 }
 
