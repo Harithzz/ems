@@ -62,7 +62,7 @@
                         <label>Organizer:</label>
                         <select name="organizer_id" required>
                             @foreach ($organizers as $organizer)
-                                <option value="{{ $organizer->name }}" {{ $event->organizer_id == $organizer->name ? 'selected' : '' }}>
+                                <option value="{{ $event->organizer_id }}" {{ $event->organizer_id == $organizer->name ? 'selected' : '' }}>
                                     {{ $organizer->name }}
                                 </option>
                             @endforeach
@@ -78,13 +78,31 @@
 
                         <div class="datetime-row">
                             <div class="time-section">
-                                <label>Time:</label>
-                                <input type="time" name="time" value="{{ old('time', $event->time) }}" required>
+                                <!-- Time -->
+                                <label for="start_datetime">Start Date & Time:</label>
+                                <input type="datetime-local" name="start_datetime" id="start_datetime"
+                                value="{{ old('start_datetime', \Carbon\Carbon::parse($event->start_datetime)->format('Y-m-d\TH:i')) }}" required>
                             </div>
-
                             <div class="date-section">
-                                <label>Date:</label>
-                                <input type="date" name="date" value="{{ old('date', $event->date) }}" required>
+                                <!-- Date -->
+                                <label for="end_datetime">End Date & Time:</label>
+                                <input type="datetime-local" name="end_datetime" id="end_datetime"
+                                value="{{ old('end_datetime', \Carbon\Carbon::parse($event->end_datetime)->format('Y-m-d\TH:i')) }}" required>
+                            </div>
+                        </div>
+
+                        <div class="datetime-row">
+                            <div class="time-section">
+                                <!-- Time -->
+                                <label for="start_register">Start registration of event</label>
+                                <input type="datetime-local" name="start_register" id="start_register"
+                                value="{{ old('start_register', \Carbon\Carbon::parse($event->start_register)->format('Y-m-d\TH:i')) }}" required>
+                            </div>
+                            <div class="date-section">
+                                <!-- Date -->
+                                <label for="end_register">End registration of event</label>
+                                <input type="datetime-local" name="end_register" id="end_register"
+                                value="{{ old('end_register', \Carbon\Carbon::parse($event->end_register)->format('Y-m-d\TH:i')) }}" required>
                             </div>
                         </div>
                     </div>
