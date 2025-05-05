@@ -34,6 +34,31 @@
                                 <img src="{{ asset('images_vendorvisitor/date.png') }}" alt="calender Icon">
                                 {{ \Carbon\Carbon::parse($event->start_datetime)->format('d-m-Y \a\t h:i A') }}
                             </p>
+
+                            <h3 style="text-align: center; margin-top: 10px; font-size: 13px;">Event registration:</h3>
+
+                            <!-- Status Badge -->
+                            @php
+                            $now = \Carbon\Carbon::now();
+
+                            if ($now->between($event->start_register, $event->end_register)) {
+                                $status = 'Opened';
+                                $badgeClass = 'status-opened';
+                            } elseif ($now->lt($event->start_register)) {
+                                $status = 'Upcoming';
+                                $badgeClass = 'status-upcoming';
+                            } else {
+                                $status = 'Closed';
+                                $badgeClass = 'status-closed';
+                            }
+                            @endphp
+
+                            <p class="text-center">
+                                <span class="status-badge {{ $badgeClass }}">
+                                    {{ $status }}
+                                </span>
+                            </p>
+
                         </div>
                     </a>
                 </div>

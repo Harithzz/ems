@@ -14,7 +14,7 @@ class VenVisController extends Controller
     {
         $events = CreateEvent::orderBy('start_datetime', 'asc')->get();
 
-        $currentDateTime = now(); 
+        $currentDateTime = now();
 
         return view('VendorVisitorPage.index', compact('events'), [
             'eventCount' => CreateEvent::count(),

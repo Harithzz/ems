@@ -98,6 +98,28 @@ body {
     height: 20px;
     margin-right: 10px;
 }
+.status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 999px;
+}
+
+.status-opened {
+    background-color: #d1fae5; /* green-100 */
+    color: #065f46; /* green-800 */
+}
+
+.status-upcoming {
+    background-color: #fef9c3; /* yellow-100 */
+    color: #92400e; /* yellow-800 */
+}
+
+.status-closed {
+    background-color: #fca5a5; /* red-100 */
+    color: #991b1b; /* red-800 */
+}
 
 /* Container for event cards */
 .container-eventscard {

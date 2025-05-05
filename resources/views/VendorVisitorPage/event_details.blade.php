@@ -27,8 +27,15 @@
             </div>
 
             <div class="button-group">
-                <button><a href="{{ route('visitor.register', ['id' => $event->id]) }}">Visitor</a></button>
-                <button>Vendor</button>
+                @php
+                    $now = \Carbon\Carbon::now();
+                    $startRegister = \Carbon\Carbon::parse($event->start_register);
+                    $endRegister = \Carbon\Carbon::parse($event->end_register);
+                @endphp
+
+                @if($now->between($startRegister, $endRegister))
+                    <button><a href="{{ route('visitor.register', ['id' => $event->id]) }}">Pre-registration</a></button>
+                @endif
             </div>
         </div>
 
@@ -55,6 +62,15 @@
                     <strong>Event time:</strong><br>
                     {{ $startDate->format('h:i A') }} - {{ $endDate->format('h:i A') }}
                 </div>
+            </div>
+
+            <div class="register-timeline">
+                <strong>Registration timeline:</strong>
+                @php
+                    $startRegister = \Carbon\Carbon::parse($event->start_register);
+                    $endRegister = \Carbon\Carbon::parse($event->end_register);
+                @endphp
+                {{ $startRegister->format('d M Y, h:i A') }} - {{ $endRegister->format('d M Y, h:i A') }}
             </div>
 
             <div>

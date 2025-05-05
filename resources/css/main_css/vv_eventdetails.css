@@ -99,6 +99,9 @@ body {
     flex: 1;
     justify-content: flex-start;
 }
+.register-timeline{
+    font: 14px;
+}
 .contact-section {
     margin-top: 20px;
 }
