@@ -17,6 +17,7 @@ class Visitor extends Model
         'address',
         'agency',
         'category',
+        'token',
     ];
 
     public function event()

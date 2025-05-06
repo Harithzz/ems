@@ -7,6 +7,10 @@ use App\Models\Visitor;
 use App\Models\CreateEvent;
 use Illuminate\View\View;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Str;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\VisitorQrMail;
 
 class VenVisController extends Controller
 {
@@ -43,11 +47,13 @@ class VenVisController extends Controller
             'phone_number' => 'required|string',
             'address' => 'required|string',
             'agency' => 'required|string',
-
             'category' => 'required|string',
         ]);
 
-        Visitor::create([
+        //Generate token
+        $token = Str::uuid();
+
+        $visitor = Visitor::create([
             'event_id' => $eventId,
             'name' => $request->name,
             'email' => $request->email,
@@ -55,8 +61,17 @@ class VenVisController extends Controller
             'address' => $request->address,
             'agency' => $request->agency,
             'category' => $request->category,
+            'token' => $token,
         ]);
 
-        return redirect()->route('vendorvisitor', ['id' => $eventId])->with('success', 'Visitor registered successfully');
+        //Create QR code with link
+        $qrUrl = route('visitor.checkin',['token' => $token]);
+        $qrCode = QrCode::format('png')->size(300)->generate($qrUrl);
+
+        //send email
+        Mail::to($visitor->email)->send(new VisitorQrMail($visitor, $qrCode));
+
+        return redirect()->route('vendorvisitor', ['id' => $eventId])
+        ->with('success', 'Visitor registered successfully. QR code sent to email.');
     }
 }
