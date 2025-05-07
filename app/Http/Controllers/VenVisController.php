@@ -50,7 +50,7 @@ class VenVisController extends Controller
             'category' => 'required|string',
         ]);
 
-        //Generate token
+        // Generate token
         $token = Str::uuid();
 
         $visitor = Visitor::create([
@@ -62,16 +62,34 @@ class VenVisController extends Controller
             'agency' => $request->agency,
             'category' => $request->category,
             'token' => $token,
+            'is_present' => false, // explicitly set default status
         ]);
 
-        //Create QR code with link
-        $qrUrl = route('visitor.checkin',['token' => $token]);
+        // Create QR code with link
+        $qrUrl = route('visitor.checkin', ['token' => $token]);
         $qrCode = QrCode::format('png')->size(300)->generate($qrUrl);
 
-        //send email
+        // Send email
         Mail::to($visitor->email)->send(new VisitorQrMail($visitor, $qrCode));
 
         return redirect()->route('vendorvisitor', ['id' => $eventId])
-        ->with('success', 'Visitor registered successfully. QR code sent to email.');
+            ->with('success', 'Visitor registered successfully. QR code sent to email.');
+    }
+
+    public function checkin($token)
+    {
+        $visitor = Visitor::where('token', $token)->firstOrFail();
+        $event = $visitor->event;
+
+        return view('VendorVisitorPage.visitor_checkin', compact('visitor', 'event'));
+    }
+
+    public function confirm(Request $request, $id)
+    {
+        $visitor = Visitor::findOrFail($id);
+        $visitor->is_present = true;
+        $visitor->save();
+
+        return redirect()->back()->with('success', 'Visitor presence confirmed.');
     }
 }

@@ -20,7 +20,8 @@ return new class extends Migration
             $table->string('address');
             $table->string('agency');
             $table->string('category');
-            $table->string('token')->unique()->nullable();
+            $table->boolean('is_present')->default(false);
+            $table->uuid('token')->unique();
             $table->timestamps();
 
             $table->foreign('event_id')->references('id')->on('create_events')->onDelete('cascade');

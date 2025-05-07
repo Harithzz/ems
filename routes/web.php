@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\OrganizerPageController;
 use App\Http\Controllers\VenVisController;
+use App\Http\Controllers\QrCodeController;
 
 Route::get('/', function () {
     return view('mainpage.home');
@@ -25,6 +26,8 @@ Route::get('/vendorvisitor', [VenVisController::class, 'index'])->name('vendorvi
 Route::get('/vendorvisitor/event_details/{id}', [VenVisController::class, 'eventDetails'])->name('vendorvisitor.eventdetails');
 Route::get('/vendorvisitor/event_details/{id}/register', [VenVisController::class, 'create'])->name('visitor.register');
 Route::post('/vendorvisitor/event_details/{id}/register', [VenVisController::class, 'store'])->name('visitor.store');
+Route::get('/visitor/checkin/{token}', [VenVisController::class, 'checkin'])->name('visitor.checkin');
+Route::post('/visitor/confirm/{id}', [VenVisController::class, 'confirm'])->name('visitor.confirm');
 
 //Routes for admin pages
 Route::prefix('admin')->group(function(){
@@ -83,6 +86,9 @@ Route::post('/organizer/logout', [OrganizerPageController::class, 'logout'])->na
 Route::get('/organizer/dashboard/{id}', [OrganizerPageController::class, 'dashboard'])->name('organizer.dashboard');
 Route::get('/organizer/events', [OrganizerPageController::class, 'events'])->name('organizer.event');
 
+
+//QR Code
+Route::get('/generate-qrcode', [QrCodeController::class, 'generate']);
 
 
 
