@@ -10,7 +10,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Str;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 use Illuminate\Support\Facades\Mail;
-use App\Mail\VisitorQrMail;
+use App\Mail\VisitorQrCodeMail;
 
 class VenVisController extends Controller
 {
@@ -41,36 +41,31 @@ class VenVisController extends Controller
 
     public function store(Request $request, $eventId)
     {
-        $request->validate([
+        // Validate user input
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email',
-            'phone_number' => 'required|string',
-            'address' => 'required|string',
-            'agency' => 'required|string',
-            'category' => 'required|string',
+            'phone_number' => 'required|string|max:20',
+            'address' => 'required|string|max:255',
+            'agency' => 'required|string|max:255',
+            'category' => 'required|string|max:100',
         ]);
 
-        // Generate token
-        $token = Str::uuid();
+        // Generate a unique token
+        $validated['token'] = Str::uuid();
+        $validated['event_id'] = $eventId;
+        $validated['is_present'] = false;
 
-        $visitor = Visitor::create([
-            'event_id' => $eventId,
-            'name' => $request->name,
-            'email' => $request->email,
-            'phone_number' => $request->phone_number,
-            'address' => $request->address,
-            'agency' => $request->agency,
-            'category' => $request->category,
-            'token' => $token,
-            'is_present' => false, // explicitly set default status
-        ]);
+        // Store visitor in the database
+        $visitor = Visitor::create($validated);
 
-        // Create QR code with link
-        $qrUrl = route('visitor.checkin', ['token' => $token]);
-        $qrCode = QrCode::format('png')->size(300)->generate($qrUrl);
+        // Generate QR Code URL and image (in base64 PNG)
+        $qrUrl = route('visitor.checkin', ['token' => $visitor->token]);
+        $qrCodeSvg = QrCode::format('svg')->size(300)->generate($qrUrl);
+        $qrCodeBase64 = base64_encode($qrCodeSvg);
 
-        // Send email
-        Mail::to($visitor->email)->send(new VisitorQrMail($visitor, $qrCode));
+        // Send email with embedded QR
+        Mail::to($visitor->email)->send(new VisitorQrCodeMail($visitor, $qrCodeBase64));
 
         return redirect()->route('vendorvisitor', ['id' => $eventId])
             ->with('success', 'Visitor registered successfully. QR code sent to email.');
@@ -82,6 +77,7 @@ class VenVisController extends Controller
         $event = $visitor->event;
 
         return view('VendorVisitorPage.visitor_checkin', compact('visitor', 'event'));
+
     }
 
     public function confirm(Request $request, $id)

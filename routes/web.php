@@ -25,6 +25,7 @@ Route::get('/contact', function () {
 Route::get('/vendorvisitor', [VenVisController::class, 'index'])->name('vendorvisitor');
 Route::get('/vendorvisitor/event_details/{id}', [VenVisController::class, 'eventDetails'])->name('vendorvisitor.eventdetails');
 Route::get('/vendorvisitor/event_details/{id}/register', [VenVisController::class, 'create'])->name('visitor.register');
+
 Route::post('/vendorvisitor/event_details/{id}/register', [VenVisController::class, 'store'])->name('visitor.store');
 Route::get('/visitor/checkin/{token}', [VenVisController::class, 'checkin'])->name('visitor.checkin');
 Route::post('/visitor/confirm/{id}', [VenVisController::class, 'confirm'])->name('visitor.confirm');
@@ -88,7 +89,7 @@ Route::get('/organizer/events', [OrganizerPageController::class, 'events'])->nam
 
 
 //QR Code
-Route::get('/generate-qrcode', [QrCodeController::class, 'generate']);
+//Route::get('/generate-qrcode', [QrCodeController::class, 'generate']);
 
 
 
