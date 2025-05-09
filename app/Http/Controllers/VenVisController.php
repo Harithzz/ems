@@ -52,40 +52,25 @@ class VenVisController extends Controller
         ]);
 
         // Generate a unique token
-        $validated['token'] = Str::uuid();
         $validated['event_id'] = $eventId;
         $validated['is_present'] = false;
 
         // Store visitor in the database
-        $visitor = Visitor::create($validated);
-
-        // Generate QR Code URL and image (in base64 PNG)
-        $qrUrl = route('visitor.checkin', ['token' => $visitor->token]);
-        $qrCodeSvg = QrCode::format('svg')->size(300)->generate($qrUrl);
-        $qrCodeBase64 = base64_encode($qrCodeSvg);
-
-        // Send email with embedded QR
-        Mail::to($visitor->email)->send(new VisitorQrCodeMail($visitor, $qrCodeBase64));
+        Visitor::create($validated);
 
         return redirect()->route('vendorvisitor', ['id' => $eventId])
-            ->with('success', 'Visitor registered successfully. QR code sent to email.');
+            ->with('success', 'Visitor registered successfully.');
     }
 
-    public function checkin($token)
+    public function confirm(Visitor $visitor)
     {
-        $visitor = Visitor::where('token', $token)->firstOrFail();
-        $event = $visitor->event;
-
-        return view('VendorVisitorPage.visitor_checkin', compact('visitor', 'event'));
-
+        return view('VendorVisitorPage.confirm', compact('visitor'));
     }
 
-    public function confirm(Request $request, $id)
+    public function markPresent(Request $request, Visitor $visitor)
     {
-        $visitor = Visitor::findOrFail($id);
-        $visitor->is_present = true;
-        $visitor->save();
+        $visitor->update(['is_present' => true]);
 
-        return redirect()->back()->with('success', 'Visitor presence confirmed.');
+        return redirect()->route('vendorvisitor', $visitor->id)->with('success', 'Kehadiran telah disahkan.');
     }
 }

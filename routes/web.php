@@ -27,8 +27,11 @@ Route::get('/vendorvisitor/event_details/{id}', [VenVisController::class, 'event
 Route::get('/vendorvisitor/event_details/{id}/register', [VenVisController::class, 'create'])->name('visitor.register');
 
 Route::post('/vendorvisitor/event_details/{id}/register', [VenVisController::class, 'store'])->name('visitor.store');
-Route::get('/visitor/checkin/{token}', [VenVisController::class, 'checkin'])->name('visitor.checkin');
-Route::post('/visitor/confirm/{id}', [VenVisController::class, 'confirm'])->name('visitor.confirm');
+// Show confirmation form
+Route::get('/visitor/confirm/{visitor}', [VenVisController::class, 'confirm'])->name('visitor.confirm');
+
+// Handle "sahkan" form submission
+Route::post('/visitor/confirm/{visitor}', [VenVisController::class, 'markPresent'])->name('visitor.markPresent');
 
 //Routes for admin pages
 Route::prefix('admin')->group(function(){

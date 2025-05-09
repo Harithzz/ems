@@ -18,7 +18,6 @@ class Visitor extends Model
         'agency',
         'category',
         'is_present',
-        'token',
     ];
 
     public function event()
