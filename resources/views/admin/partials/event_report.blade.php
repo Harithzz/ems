@@ -11,10 +11,13 @@
         </div>
         <div class="details-right">
             <p><strong>Event Date & Time</strong></p>
-            <p>{{ \Carbon\Carbon::parse($event->date)->format('M d, Y') }} at {{ \Carbon\Carbon::parse($event->time)->format('h:i A') }}</p>
+            <p>
+                {{ \Carbon\Carbon::parse($event->date)->format('M d, Y') }}
+                at {{ \Carbon\Carbon::parse($event->time)->format('h:i A') }}
+            </p>
             <p><strong>Event Activities</strong></p>
             <ul>
-                @foreach($event->activities as $activity)
+                @foreach($event->activities ?? [] as $activity)
                     <li>{{ $activity }}</li>
                 @endforeach
             </ul>

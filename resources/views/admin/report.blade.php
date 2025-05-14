@@ -9,34 +9,38 @@
     <div class="main-container">
         <div class="filter-section">
             <div class="filter-group">
-                <label for="event" class="filter-label">Event</label
+                <label for="event" class="filter-label">Event</label>
                 <select id="event" class="filter-dropdown">
-                    @foreach($events as $eventItem)
-                        <option value="{{ $eventItem->id }}">{{ $eventItem->name }}</option>
+                    <option value="">-- All Events --</option>
+                    @foreach($allEvents as $eventItem)
+                        <option value="{{ $eventItem->id }}" {{ isset($selectedEvent) && $selectedEvent->id == $eventItem->id ? 'selected' : '' }}>
+                            {{ $eventItem->name }}
+                        </option>
                     @endforeach
                 </select>
             </div>
-            <button class="filter-btn">Filter</button>
-            <button class="print-btn">Print</button>
+            <button id="filter-btn" class="filter-btn">Filter</button>
+            <button id="print-btn" class="print-btn">Print</button>
         </div>
 
-        @isset($event)
-        {{-- Display single event if viewing specific event --}}
-        @include('admin.partials.event_report', ['event' => $event])
+        @if(isset($selectedEvent) && $selectedEvent instanceof \App\Models\CreateEvent)
+            @include('admin.partials.event_report', ['event' => $selectedEvent])
         @else
-            {{-- Display all events --}}
-            @foreach($events as $event)
-                @include('admin.partials.event_report', ['event' => $event])
+            @foreach($allEvents as $eventItem)
+                @include('admin.partials.event_report', ['event' => $eventItem])
             @endforeach
-        @endisset
+        @endif
     </div>
 
     <script>
-        document.getElementById('event').addEventListener('change', function() {
-        const eventId = this.value;
-            if (eventId) {
-                window.location.href = `/admin/report/${eventId}`;
-            }
+        const baseUrl = "{{ url('/admin/report') }}";
+        document.getElementById('filter-btn').addEventListener('click', function () {
+            const eventId = document.getElementById('event').value;
+            window.location.href = eventId ? `${baseUrl}/${eventId}` : `${baseUrl}`;
+        });
+
+        document.getElementById('print-btn').addEventListener('click', function () {
+            window.print();
         });
     </script>
 @endsection
