@@ -99,10 +99,4 @@
     </div>
 </div>
 
-<div class="container-statistic">
-    <div class="p-3 rounded shadow-sm card-bargraph">
-        <h2 class="title-eventlists d-flex">Statistical report</h2>
-    </div>
-</div>
-
 @endsection
